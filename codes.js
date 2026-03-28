@@ -1,0 +1,1 @@
+const VALID_CODES = ['NANY-P4R8-W2KX'];

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NannyKit — Nanny Information Guide Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     GATE
+═══════════════════════════════════════ -->
+<div id="gate" class="gate">
+  <div class="gate__card">
+
+    <!-- House + star icon -->
+    <svg class="gate__icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 28L32 8L56 28V56H40V40H24V56H8V28Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M32 4L35 10.5H42L36.5 14.5L38.5 21L32 17L25.5 21L27.5 14.5L22 10.5H29L32 4Z" fill="currentColor" opacity="0.7"/>
+    </svg>
+
+    <h1 class="gate__title">NannyKit</h1>
+    <p class="gate__subtitle">Create a professional information guide for your nanny or au pair.<br>Enter your access code to get started.</p>
+
+    <div class="gate__form">
+      <input id="code-input" class="gate__input" type="text" placeholder="NANY-XXXX-XXXX" maxlength="14" autocomplete="off" spellcheck="false">
+      <button id="unlock-btn" class="gate__btn">Unlock</button>
+    </div>
+    <p id="gate-error" class="gate__error"></p>
+
+    <!-- Subtle stars -->
+    <div class="gate__stars">
+      <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2l2.4 5h5.3l-4.3 3.1 1.7 5.1L10 12.3l-5.1 2.9 1.7-5.1L2.3 7h5.3z"/></svg>
+      <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2l2.4 5h5.3l-4.3 3.1 1.7 5.1L10 12.3l-5.1 2.9 1.7-5.1L2.3 7h5.3z"/></svg>
+      <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2l2.4 5h5.3l-4.3 3.1 1.7 5.1L10 12.3l-5.1 2.9 1.7-5.1L2.3 7h5.3z"/></svg>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     APP
+═══════════════════════════════════════ -->
+<div id="app" class="app hidden">
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="topbar__left">
+      <svg class="topbar__logo" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 14L16 4L28 14V28H20V20H12V28H4V14Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M16 2l1.8 3.8h4l-3.2 2.3 1.2 3.8L16 9.8l-3.8 2.1 1.2-3.8L10.2 5.8h4z" fill="currentColor" opacity="0.75"/>
+      </svg>
+      <span class="topbar__brand">NannyKit</span>
+      <span class="topbar__family" id="topbar-family"></span>
+    </div>
+
+    <div class="topbar__center">
+      <span class="topbar__theme-label">Theme</span>
+      <div class="theme-picker" id="theme-picker">
+        <button class="theme-btn active" data-theme="navy"><span class="theme-btn__dot theme-dot--navy"></span><span class="theme-btn__name">Navy</span></button>
+        <button class="theme-btn" data-theme="sage"><span class="theme-btn__dot theme-dot--sage"></span><span class="theme-btn__name">Sage</span></button>
+        <button class="theme-btn" data-theme="sunrise"><span class="theme-btn__dot theme-dot--sunrise"></span><span class="theme-btn__name">Sunrise</span></button>
+        <button class="theme-btn" data-theme="lavender"><span class="theme-btn__dot theme-dot--lavender"></span><span class="theme-btn__name">Bloom</span></button>
+        <button class="theme-btn" data-theme="sky"><span class="theme-btn__dot theme-dot--sky"></span><span class="theme-btn__name">Ocean</span></button>
+        <button class="theme-btn" data-theme="slate"><span class="theme-btn__dot theme-dot--slate"></span><span class="theme-btn__name">Slate</span></button>
+        <button class="theme-btn" data-theme="honey"><span class="theme-btn__dot theme-dot--honey"></span><span class="theme-btn__name">Honey</span></button>
+      </div>
+    </div>
+
+    <div class="topbar__right">
+      <span class="topbar__progress" id="topbar-progress">0 of 8 sections filled</span>
+      <button class="btn-generate" id="btn-generate">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+          <path d="M2 8H14M9 3L14 8L9 13" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Generate PDF
+      </button>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="app-body">
+
+    <!-- Progress pips -->
+    <div class="progress-strip" id="progress-strip"></div>
+
+    <!-- Accordion sections -->
+    <div class="accordion" id="accordion"></div>
+
+  </main>
+</div>
+
+<script src="codes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
